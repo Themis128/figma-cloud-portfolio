@@ -45,7 +45,7 @@ export function useDeferredMount(): boolean {
       for (const event of IDLE_EVENTS) {
         window.removeEventListener(event, mount);
       }
-      if (idleId !== undefined) window.cancelIdleCallback?.(idleId);
+      if (idleId !== undefined) window.cancelIdleCallback(idleId);
       if (timeoutId !== undefined) clearTimeout(timeoutId);
     };
   }, []);
