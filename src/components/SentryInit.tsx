@@ -1,16 +1,21 @@
 "use client";
 
 import { useEffect } from "react";
+import { useDeferredMount } from "@/hooks/useDeferredMount";
 
 /**
  * Lazy-initializes Sentry after the page is interactive.
  * sentry.client.config.ts was removed to prevent auto-loading ~500KB
- * at page load. Instead, Sentry SDK is dynamically imported here.
+ * at page load. Instead, Sentry SDK is dynamically imported here — and only
+ * once the browser is idle (or the user first interacts), so the SDK eval
+ * doesn't compete with the LCP window.
  */
 export default function SentryInit() {
+  const ready = useDeferredMount();
+
   useEffect(() => {
     const SENTRY_DSN = process.env.NEXT_PUBLIC_SENTRY_DSN;
-    if (!SENTRY_DSN) return;
+    if (!SENTRY_DSN || !ready) return;
 
     let cleanup: (() => void) | undefined;
 
@@ -62,7 +67,7 @@ export default function SentryInit() {
     });
 
     return () => cleanup?.();
-  }, []);
+  }, [ready]);
 
   return null;
 }
