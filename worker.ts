@@ -424,6 +424,18 @@ export default {
       return Response.json({ ok: true, service: "baltzakisthemis-portfolio" });
     }
 
+    // Legacy health surface — the old `portfolio` worker exposed
+    // GET /analytics (D1-backed). Endpoint watchers still probe this path
+    // on the custom domain; answer with the same JSON shape.
+    if (url.pathname === "/analytics" && request.method === "GET") {
+      return Response.json({
+        analytics: [],
+        ok: true,
+        service: "baltzakisthemis-portfolio",
+        note: "site analytics moved to ahrefs; legacy D1 analytics at portfolio.baltzakis-themis.workers.dev/analytics",
+      });
+    }
+
     if (url.pathname === "/api/chat") {
       if (request.method === "OPTIONS") {
         return new Response(null, { headers: corsHeaders() });
