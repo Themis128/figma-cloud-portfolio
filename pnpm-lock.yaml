@@ -56,6 +56,7 @@ overrides:
   ws@7: '>=7.5.11'
   ws@8: '>=8.21.0'
   cross-spawn: ^7.1.2
+  terser: '>=5.51.3'
 
 importers:
 
@@ -373,10 +374,10 @@ importers:
         version: 5.9.3
       vite:
         specifier: '>=7.3.7'
-        version: 7.3.8(@types/node@25.4.0)(jiti@2.6.1)(lightningcss@1.31.1)(terser@5.51.2)(tsx@4.21.0)(yaml@2.8.3)
+        version: 7.3.8(@types/node@25.4.0)(jiti@2.6.1)(lightningcss@1.31.1)(terser@5.51.4)(tsx@4.21.0)(yaml@2.8.3)
       vitest:
         specifier: ^5.1.0
-        version: 5.1.0(@opentelemetry/api@1.10.0)(@types/node@25.4.0)(@vitest/coverage-v8@4.0.18)(jsdom@28.1.0)(vite@7.3.8(@types/node@25.4.0)(jiti@2.6.1)(lightningcss@1.31.1)(terser@5.51.2)(tsx@4.21.0)(yaml@2.8.3))
+        version: 5.1.0(@opentelemetry/api@1.10.0)(@types/node@25.4.0)(@vitest/coverage-v8@4.0.18)(jsdom@28.1.0)(vite@7.3.8(@types/node@25.4.0)(jiti@2.6.1)(lightningcss@1.31.1)(terser@5.51.4)(tsx@4.21.0)(yaml@2.8.3))
       ws:
         specifier: '>=8.21.0'
         version: 8.23.0
@@ -6678,13 +6679,8 @@ packages:
       uglify-js:
         optional: true
 
-  terser@5.46.1:
-    resolution: {integrity: sha512-vzCjQO/rgUuK9sf8VJZvjqiqiHFaZLnOiimmUuOKODxWL8mm/xua7viT7aqX7dgPY60otQjUotzFMmCB4VdmqQ==}
-    engines: {node: '>=10'}
-    hasBin: true
-
-  terser@5.51.2:
-    resolution: {integrity: sha512-bWnjSNscmuI+GJze6ZupnHP8G/cTcsJF+bXCeQknk2SHQsgbNJnLrqiH9jZ2W4STPVXH2mDKKRX3iwPhc9Cn/Q==}
+  terser@5.51.4:
+    resolution: {integrity: sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -6999,7 +6995,7 @@ packages:
       sass-embedded: ^1.70.0
       stylus: '>=0.54.8'
       sugarss: ^5.0.0
-      terser: ^5.16.0
+      terser: '>=5.51.3'
       tsx: ^4.8.1
       yaml: ^2.4.2
     peerDependenciesMeta:
@@ -11047,16 +11043,16 @@ snapshots:
       obug: 2.1.1
       std-env: 3.10.0
       tinyrainbow: 3.0.3
-      vitest: 5.1.0(@opentelemetry/api@1.10.0)(@types/node@25.4.0)(@vitest/coverage-v8@4.0.18)(jsdom@28.1.0)(vite@7.3.8(@types/node@25.4.0)(jiti@2.6.1)(lightningcss@1.31.1)(terser@5.51.2)(tsx@4.21.0)(yaml@2.8.3))
+      vitest: 5.1.0(@opentelemetry/api@1.10.0)(@types/node@25.4.0)(@vitest/coverage-v8@4.0.18)(jsdom@28.1.0)(vite@7.3.8(@types/node@25.4.0)(jiti@2.6.1)(lightningcss@1.31.1)(terser@5.51.4)(tsx@4.21.0)(yaml@2.8.3))
 
-  '@vitest/mocker@5.1.0(vite@7.3.8(@types/node@25.4.0)(jiti@2.6.1)(lightningcss@1.31.1)(terser@5.51.2)(tsx@4.21.0)(yaml@2.8.3))':
+  '@vitest/mocker@5.1.0(vite@7.3.8(@types/node@25.4.0)(jiti@2.6.1)(lightningcss@1.31.1)(terser@5.51.4)(tsx@4.21.0)(yaml@2.8.3))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.0
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      vite: 7.3.8(@types/node@25.4.0)(jiti@2.6.1)(lightningcss@1.31.1)(terser@5.51.2)(tsx@4.21.0)(yaml@2.8.3)
+      vite: 7.3.8(@types/node@25.4.0)(jiti@2.6.1)(lightningcss@1.31.1)(terser@5.51.4)(tsx@4.21.0)(yaml@2.8.3)
 
   '@vitest/pretty-format@4.0.18':
     dependencies:
@@ -11917,7 +11913,7 @@ snapshots:
   esast-util-from-js@2.0.1:
     dependencies:
       '@types/estree-jsx': 1.0.5
-      acorn: 8.16.0
+      acorn: 8.19.0
       esast-util-from-estree: 2.0.0
       vfile-message: 4.0.3
 
@@ -14801,21 +14797,14 @@ snapshots:
       '@jridgewell/trace-mapping': 0.3.31
       jest-worker: 27.5.1
       schema-utils: 4.8.3(webpack@5.104.1(esbuild@0.28.2)(lightningcss@1.31.1)(postcss@8.5.32))
-      terser: 5.51.2
+      terser: 5.51.4
       webpack: 5.104.1(esbuild@0.28.2)(lightningcss@1.31.1)(postcss@8.5.32)
     optionalDependencies:
       esbuild: 0.28.2
       lightningcss: 1.31.1
       postcss: 8.5.32
 
-  terser@5.46.1:
-    dependencies:
-      '@jridgewell/source-map': 0.3.11
-      acorn: 8.16.0
-      commander: 2.20.3
-      source-map-support: 0.5.21
-
-  terser@5.51.2:
+  terser@5.51.4:
     dependencies:
       '@jridgewell/source-map': 0.3.11
       acorn: 8.19.0
@@ -15151,7 +15140,7 @@ snapshots:
       '@mdx-js/mdx': 3.1.1
       esbuild: 0.28.2
       sharp: 0.35.5(@types/node@25.4.0)
-      terser: 5.46.1
+      terser: 5.51.4
     transitivePeerDependencies:
       - '@types/node'
       - supports-color
@@ -15188,7 +15177,7 @@ snapshots:
       d3-time: 3.1.0
       d3-timer: 3.0.1
 
-  vite@7.3.8(@types/node@25.4.0)(jiti@2.6.1)(lightningcss@1.31.1)(terser@5.51.2)(tsx@4.21.0)(yaml@2.8.3):
+  vite@7.3.8(@types/node@25.4.0)(jiti@2.6.1)(lightningcss@1.31.1)(terser@5.51.4)(tsx@4.21.0)(yaml@2.8.3):
     dependencies:
       esbuild: 0.28.2
       fdir: 6.5.0(picomatch@4.0.7)
@@ -15201,14 +15190,14 @@ snapshots:
       fsevents: 2.3.3
       jiti: 2.6.1
       lightningcss: 1.31.1
-      terser: 5.51.2
+      terser: 5.51.4
       tsx: 4.21.0
       yaml: 2.8.3
 
-  vitest@5.1.0(@opentelemetry/api@1.10.0)(@types/node@25.4.0)(@vitest/coverage-v8@4.0.18)(jsdom@28.1.0)(vite@7.3.8(@types/node@25.4.0)(jiti@2.6.1)(lightningcss@1.31.1)(terser@5.51.2)(tsx@4.21.0)(yaml@2.8.3)):
+  vitest@5.1.0(@opentelemetry/api@1.10.0)(@types/node@25.4.0)(@vitest/coverage-v8@4.0.18)(jsdom@28.1.0)(vite@7.3.8(@types/node@25.4.0)(jiti@2.6.1)(lightningcss@1.31.1)(terser@5.51.4)(tsx@4.21.0)(yaml@2.8.3)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.0(vite@7.3.8(@types/node@25.4.0)(jiti@2.6.1)(lightningcss@1.31.1)(terser@5.51.2)(tsx@4.21.0)(yaml@2.8.3))
+      '@vitest/mocker': 5.1.0(vite@7.3.8(@types/node@25.4.0)(jiti@2.6.1)(lightningcss@1.31.1)(terser@5.51.4)(tsx@4.21.0)(yaml@2.8.3))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -15219,7 +15208,7 @@ snapshots:
       tinybench: 6.2.3
       tinyexec: 1.3.1
       tinyglobby: 0.2.17
-      vite: 7.3.8(@types/node@25.4.0)(jiti@2.6.1)(lightningcss@1.31.1)(terser@5.51.2)(tsx@4.21.0)(yaml@2.8.3)
+      vite: 7.3.8(@types/node@25.4.0)(jiti@2.6.1)(lightningcss@1.31.1)(terser@5.51.4)(tsx@4.21.0)(yaml@2.8.3)
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@opentelemetry/api': 1.10.0
