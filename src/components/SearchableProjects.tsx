@@ -313,7 +313,9 @@ const SearchableProjects: React.FC<SearchableProjectsProps> = ({
         <div className="relative mb-4">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-cyan-500/40" />
           <input
+            type="search"
             placeholder="Search projects..."
+            aria-label="Search projects"
             value={searchQuery}
             onChange={(e) => {
               setSearchQuery(e.target.value);
@@ -350,6 +352,7 @@ const SearchableProjects: React.FC<SearchableProjectsProps> = ({
           <Filter className="h-4 w-4" />
           <span>Sort:</span>
           <select
+            aria-label="Sort projects"
             value={sortBy}
             onChange={(e) => {
               setSortBy(e.target.value as "year" | "title");

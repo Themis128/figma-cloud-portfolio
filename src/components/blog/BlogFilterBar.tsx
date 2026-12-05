@@ -52,6 +52,7 @@ export function BlogFilterBar({
           value={query}
           onChange={handleChange}
           placeholder="Search articles..."
+          aria-label="Search articles"
           className="w-full rounded-lg border border-border/30 bg-foreground/5 backdrop-blur-sm pl-10 pr-10 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-cyan-400/50 focus:ring-1 focus:ring-cyan-400/20 transition-colors"
         />
         {query && (
