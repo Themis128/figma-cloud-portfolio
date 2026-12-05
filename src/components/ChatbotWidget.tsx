@@ -532,6 +532,7 @@ export default function ChatbotWidget() {
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Ask about Themis…"
+            aria-label="Ask the AI assistant a question"
             disabled={isStreaming}
             className={[
               "flex-1 bg-white/5 border-cyan-500/30 text-gray-200 placeholder:text-cyan-500/30",
