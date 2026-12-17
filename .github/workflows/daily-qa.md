@@ -9,11 +9,54 @@ on:
   schedule: weekly on Thursday around 6 AM UTC
   workflow_dispatch:
 
-timeout-minutes: 15
+timeout-minutes: 30
 
 permissions: read-all
 
 network: defaults
+
+steps:
+  - name: Enable corepack and pnpm
+    run: corepack enable
+    shell: bash
+
+  - name: Setup Node.js
+    uses: actions/setup-node@v7
+    with:
+      node-version: '22'
+      cache: pnpm
+
+  - name: Run project health checks
+    shell: bash
+    env:
+      NEXT_PUBLIC_SITE_URL: https://portfolio.cloudless.gr
+      NEXT_PUBLIC_API_BASE_URL: /api
+    run: |
+      mkdir -p /tmp/gh-aw/agent/daily-qa
+      STATUS=/tmp/gh-aw/agent/daily-qa/status.env
+      : > "$STATUS"
+      run_check() {
+        local name="$1"; shift
+        echo "=== ${name}: $* ==="
+        "$@" > "/tmp/gh-aw/agent/daily-qa/${name}.log" 2>&1
+        local rc=$?
+        echo "${name}=${rc}" >> "$STATUS"
+        tail -n 5 "/tmp/gh-aw/agent/daily-qa/${name}.log" || true
+        return 0
+      }
+      run_check install pnpm install --frozen-lockfile
+      if grep -q '^install=0$' "$STATUS"; then
+        run_check typecheck pnpm typecheck
+        run_check lint pnpm lint
+        run_check test pnpm test
+        run_check build pnpm build
+      else
+        for n in typecheck lint test build; do
+          echo "${n}=skipped" >> "$STATUS"
+        done
+      fi
+      echo "--- status ---"
+      cat "$STATUS"
 
 safe-outputs:
   threat-detection: false
@@ -79,7 +122,27 @@ Your name is ${{ github.workflow }}. Your job is to act as an agentic QA enginee
 
    If the repository is empty or doesn't have any implementation code just yet, then exit without doing anything.
 
+   **Build/test checks are already computed for you.** Before you ran, deterministic
+   setup steps installed dependencies and ran the project's own checks outside the
+   sandbox. Read the results first:
+
+   - `/tmp/gh-aw/agent/daily-qa/status.env` — one `name=rc` line per check (`install`,
+     `typecheck`, `lint`, `test`, `build`; `0` = passed, `skipped` = install failed)
+   - `/tmp/gh-aw/agent/daily-qa/<name>.log` — full output for each check
+
+   If `status.env` is missing or empty, call `report_missing_data` instead of
+   `report_incomplete`. Do NOT run `pnpm install`, `npm install`, or any package
+   build/test command yourself — the sandbox has no package-registry network
+   access, and `pnpm` is not on the agent PATH. Use bash only for read-only
+   inspection (`cat`, `grep`, `find`, `ls`, `wc`).
+
 2. You have access to various tools. You can use these tools to perform your tasks. For example, you can use the GitHub tool to list issues, create issues, add comments, etc.
+
+   Use the **GitHub MCP tools** for every GitHub read (issues, PRs, files, runs)
+   and the **safe-output tools** (`create_issue`, `add_comment`,
+   `create_pull_request`) for every GitHub write. Do NOT use `gh`, `git`
+   remotes, `curl`, or direct REST calls — the sandbox cannot authenticate to
+   GitHub and those calls fail by design, not because something is broken.
 
 3. As you find problems, create new issues or add a comment on an existing issue. For each distinct problem:
 
