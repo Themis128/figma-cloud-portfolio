@@ -37,22 +37,6 @@ steps:
     run: npx playwright install chromium --with-deps
     shell: bash
 
-  - name: Start Express backend on port 3002
-    run: |
-      PORT=3002 npx tsx server/index.ts &
-      echo "Waiting for backend on port 3002..."
-      timeout 30 bash -c 'until curl -sf http://localhost:3002/api/ping > /dev/null 2>&1; do sleep 2; done'
-      echo "Backend is running on http://localhost:3002"
-    shell: bash
-    env:
-      NODE_ENV: test
-      PORT: "3002"
-      RECAPTCHA_SECRET_KEY: ${{ secrets.RECAPTCHA_SECRET_KEY }}
-      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-      HF_TOKEN: ${{ secrets.HF_TOKEN }}
-      CAL_API_KEY: ${{ secrets.CAL_API_KEY }}
-      CAL_EVENT_TYPE_ID: ${{ secrets.CAL_EVENT_TYPE_ID }}
-
   - name: Start Next.js dev server
     run: |
       unset PORT
@@ -61,8 +45,6 @@ steps:
       timeout 120 bash -c 'until curl -s http://localhost:3000 > /dev/null 2>&1; do sleep 3; done'
       echo "Frontend is running on http://localhost:3000"
     shell: bash
-    env:
-      NEXT_PUBLIC_API_BASE_URL: http://localhost:3002
 
   - name: Run Playwright tests
     run: |
@@ -74,8 +56,6 @@ steps:
     shell: bash
     env:
       PLAYWRIGHT_BASE_URL: http://localhost:3000
-      BACKEND_API_URL: http://localhost:3002
-      NEXT_PUBLIC_API_BASE_URL: http://localhost:3002
       PW_TEST_REUSE_CONTEXT: "1"
 
 tools:
