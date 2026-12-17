@@ -13,7 +13,28 @@ timeout-minutes: 15
 
 permissions: read-all
 
-network: defaults
+network:
+  allowed:
+    - node
+    - github
+    - api.github.com
+
+steps:
+  - name: Checkout repository
+    uses: actions/checkout@v6
+    with:
+      fetch-depth: 1
+      persist-credentials: false
+
+  - name: Setup Node.js
+    uses: actions/setup-node@v6
+    with:
+      node-version: 20
+
+  - name: Enable corepack and install dependencies
+    run: |
+      corepack enable
+      pnpm install --frozen-lockfile
 
 safe-outputs:
   threat-detection: false
