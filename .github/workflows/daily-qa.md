@@ -32,6 +32,9 @@ steps:
       NEXT_PUBLIC_SITE_URL: https://portfolio.cloudless.gr
       NEXT_PUBLIC_API_BASE_URL: /api
     run: |
+      # Individual check failures must be reported, not abort the step —
+      # GitHub Actions runs run-steps with bash -eo pipefail by default.
+      set +e
       mkdir -p /tmp/gh-aw/agent/daily-qa
       STATUS=/tmp/gh-aw/agent/daily-qa/status.env
       : > "$STATUS"
@@ -46,17 +49,20 @@ steps:
       }
       run_check install pnpm install --frozen-lockfile
       if grep -q '^install=0$' "$STATUS"; then
+        # velite generates the typed content layer that typecheck imports
+        run_check velite npx velite build
         run_check typecheck pnpm typecheck
         run_check lint pnpm lint
         run_check test pnpm test
         run_check build pnpm build
       else
-        for n in typecheck lint test build; do
+        for n in velite typecheck lint test build; do
           echo "${n}=skipped" >> "$STATUS"
         done
       fi
       echo "--- status ---"
       cat "$STATUS"
+      exit 0
 
 safe-outputs:
   threat-detection: false
@@ -126,7 +132,7 @@ Your name is ${{ github.workflow }}. Your job is to act as an agentic QA enginee
    setup steps installed dependencies and ran the project's own checks outside the
    sandbox. Read the results first:
 
-   - `/tmp/gh-aw/agent/daily-qa/status.env` — one `name=rc` line per check (`install`,
+   - `/tmp/gh-aw/agent/daily-qa/status.env` — one `name=rc` line per check (`install`, `velite`,
      `typecheck`, `lint`, `test`, `build`; `0` = passed, `skipped` = install failed)
    - `/tmp/gh-aw/agent/daily-qa/<name>.log` — full output for each check
 
