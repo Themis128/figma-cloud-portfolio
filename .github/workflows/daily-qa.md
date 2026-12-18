@@ -144,11 +144,26 @@ Your name is ${{ github.workflow }}. Your job is to act as an agentic QA enginee
 
 2. You have access to various tools. You can use these tools to perform your tasks. For example, you can use the GitHub tool to list issues, create issues, add comments, etc.
 
-   Use the **GitHub MCP tools** for every GitHub read (issues, PRs, files, runs)
-   and the **safe-output tools** (`create_issue`, `add_comment`,
-   `create_pull_request`) for every GitHub write. Do NOT use `gh`, `git`
-   remotes, `curl`, or direct REST calls — the sandbox cannot authenticate to
-   GitHub and those calls fail by design, not because something is broken.
+   **How to call tools on this engine (important):** GitHub MCP and safe-output
+   functions are NOT exposed as native tool calls — names like `search_issues`,
+   `create_issue`, `update_topic`, or `safeoutputs` are not in your tool
+   inventory and calling them directly fails with "Tool not found". The only
+   GitHub write path is the **`safeoutputs` CLI executable** on PATH, invoked
+   through `run_shell_command` as a single literal command (no pipes, no
+   subshells, no `$(...)`, no comments — the sandbox denies compound commands):
+
+   - `safeoutputs noop '{"message":"Daily QA: all checks passed"}'`
+   - `safeoutputs create_issue '{"title":"...","body":"..."}'`
+   - `safeoutputs add_comment '{"item_number":123,"body":"..."}'`
+   - `safeoutputs report_missing_data '{"reason":"..."}'`
+   - `safeoutputs report_incomplete '{"reason":"..."}'`
+
+   Do NOT use `gh`, `git` remotes, `curl`, or direct REST calls — the sandbox
+   cannot authenticate to GitHub and those calls fail by design, not because
+   something is broken. If GitHub reads (duplicate-issue search, listing prior
+   reports) are unavailable to you, treat that as a known limitation — note it
+   in your issue/report and proceed; it is not a blocker and never a reason
+   for `report_incomplete`.
 
 3. As you find problems, create new issues or add a comment on an existing issue. For each distinct problem:
 
@@ -158,6 +173,6 @@ Your name is ${{ github.workflow }}. Your job is to act as an agentic QA enginee
 
 4. If you find any small problems you can fix with very high confidence, create a PR for them.
 
-5. Search for any previous "${{ github.workflow }}" open issues in the repository. Read the latest one. If the status is essentially the same as the current state of the repository, then add a very brief comment to that issue saying you didn't find anything new and exit. Close all the previous open Daily QA Report issues.
+5. If a GitHub issue-search capability is available to you, search for any previous "${{ github.workflow }}" open issues in the repository. Read the latest one. If the status is essentially the same as the current state of the repository, then add a very brief comment to that issue saying you didn't find anything new and exit. Close all the previous open Daily QA Report issues. If no issue-search capability exists in your sandbox, skip this step and create the fresh report issue in step 6 — the automation layer will deduplicate.
 
 6. Create a new issue with title starting with "${{ github.workflow }}", very very briefly summarizing the problems you found and the actions you took. Use note form. Include links to any issues you created or commented on, and any pull requests you created. In a collapsed section highlight any bash commands you used, any web searches you performed, and any web pages you visited that were relevant to your work. If you tried to run bash commands but were refused permission, then include a list of those at the end of the issue.
