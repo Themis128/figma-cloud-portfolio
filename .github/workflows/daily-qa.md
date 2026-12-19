@@ -13,18 +13,29 @@ timeout-minutes: 30
 
 permissions: read-all
 
-network: defaults
+network:
+  allowed:
+    - node
+    - github
+    - api.github.com
 
 steps:
-  - name: Enable corepack and pnpm
-    run: corepack enable
-    shell: bash
+  - name: Checkout repository
+    uses: actions/checkout@v6
+    with:
+      fetch-depth: 1
+      persist-credentials: false
 
   - name: Setup Node.js
     uses: actions/setup-node@v7
     with:
       node-version: '22'
       cache: pnpm
+
+  - name: Enable corepack and install dependencies
+    run: |
+      corepack enable
+      pnpm install --frozen-lockfile
 
   - name: Run project health checks
     shell: bash
